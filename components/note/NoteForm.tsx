@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "../ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "../ui/dialog";
 import { Button } from "../ui/button";
@@ -13,11 +13,10 @@ interface NoteFormProps {
   note?: Note | null;
 }
 export default function NoteForm({ open, onClose, onSave, note }: NoteFormProps) {
-    const [title, setTitle] = useState('');
-    const [content, setContent] = useState('');
-    const [tags, setTags] = useState<string[]>([]);
+    const [title, setTitle] = useState(note?.title || '');
+    const [content, setContent] = useState(note?.content || '');
+    const [tags, setTags] = useState<string[]>(note?.tags || []);
     const [tagInput, setTagInput] = useState('');
-
     const handleSave = () => {
         onSave(title, content, tags);
         setTitle('');

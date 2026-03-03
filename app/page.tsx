@@ -79,9 +79,9 @@ export default function Home() {
     <div className="flex min-h-screen items-center justify-center">
       <main className="flex min-h-screen w-full max-w-3xl flex-col items-center py-32 px-16">
         <div className="flex justify-between w-full mb-6">
-          <h3 className="text-3xl font-bold">Ghi chú</h3>
+          <h3 className="text-3xl font-bold">Notes</h3>
           <Button onClick={handleNew} size="sm" className="gap-1.5">
-            <Plus size={16} /> Thêm mới
+            <Plus size={16} /> Add
           </Button>
         </div>
 
@@ -101,6 +101,7 @@ export default function Home() {
           }}
           onSave={handleSave}
           note={editingNote}
+          key={editingNote?.id || 'new'}
         />
       </main>
     </div>
